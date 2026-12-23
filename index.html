@@ -60,6 +60,8 @@
   .consent input { flex: none; width: 22px; height: 22px; margin-top: 2px; accent-color: var(--green); }
   .stack { display: grid; gap: 10px; }
   #send { margin-top: 16px; }
+  #manualBox .main { margin-top: 12px; }
+  #toManual, #toSearch { padding-left: 0; }
   #done { text-align: center; padding: 32px 20px; }
   #done h2 { font-size: 25px; }
 </style>
@@ -92,7 +94,15 @@
         <input type="text" id="q" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list">
         <ul id="list" role="listbox" aria-label="รายชื่อที่พบ" hidden></ul>
         <p class="hint" id="hint" role="status">พิมพ์ชื่ออย่างน้อย 2 ตัวอักษร หรือรหัสอย่างน้อย 4 หลัก</p>
+        <button class="link" id="toManual" type="button" hidden>ไม่พบชื่อของคุณ? พิมพ์ชื่อเอง</button>
       </div>
+      <form id="manualBox" hidden>
+        <label class="field" for="manualName">พิมพ์ชื่อและนามสกุล</label>
+        <input type="text" id="manualName" autocomplete="name" maxlength="80">
+        <p class="hint" id="manualHint" role="status"></p>
+        <button class="main" type="submit">ใช้ชื่อนี้</button>
+        <button class="link" id="toSearch" type="button">กลับไปค้นหา</button>
+      </form>
       <div class="person" id="person" hidden>
         <div><strong id="pName"></strong><small id="pInfo"></small></div>
         <button class="link" id="change" type="button">เปลี่ยน</button>
@@ -185,6 +195,7 @@ $('q').addEventListener('input', () => {
       if (no !== searchNo) return;   // มีการพิมพ์ใหม่แล้ว ทิ้งผลเก่า
       renderList(people);
       $('hint').textContent = people.length ? 'แตะชื่อของคุณ' : 'ไม่พบรายชื่อ ตรวจตัวสะกดหรือลองค้นด้วยรหัสพนักงาน';
+      show('toManual', true);
     } catch (e) {
       if (no === searchNo) $('hint').textContent = e.fromServer ? e.message : 'ค้นหาไม่ได้ ตรวจอินเทอร์เน็ตแล้วพิมพ์ใหม่อีกครั้ง';
     }
@@ -217,12 +228,34 @@ function renderList(people) {
   show('list', people.length > 0);
 }
 
+/* ---------- พิมพ์ชื่อเอง เมื่อค้นหาไม่พบ ---------- */
+const MANUAL_HINT = 'HR จะตรวจสอบชื่อนี้กับรายชื่อพนักงานอีกครั้ง';
+
+$('toManual').onclick = () => {
+  const q = $('q').value.trim();
+  $('manualName').value = /\d/.test(q) ? '' : q;
+  $('manualHint').textContent = MANUAL_HINT;
+  show('searchBox', false); show('manualBox', true); $('manualName').focus();
+};
+
+$('toSearch').onclick = () => { show('manualBox', false); show('searchBox', true); $('q').focus(); };
+
+$('manualBox').onsubmit = e => {
+  e.preventDefault();
+  const name = $('manualName').value.trim().replace(/\s+/g, ' ');
+  if (!/^\p{L}[\p{L}\p{M}.]* [\p{L}\p{M}. ]+$/u.test(name)) {
+    $('manualHint').textContent = 'พิมพ์ทั้งชื่อและนามสกุล เว้นวรรคตรงกลาง ใช้เฉพาะตัวอักษร';
+    return;
+  }
+  pick({ manual: true, name, joined: false });
+};
+
 function pick(p) {
   state.person = p;
   renderList([]);
   $('pName').textContent = p.name;
-  $('pInfo').textContent = `รหัส ${p.idHint} · ${p.dept}`;
-  show('searchBox', false); show('person', true); show('already', p.joined); show('part2', !p.joined);
+  $('pInfo').textContent = p.manual ? 'พิมพ์ชื่อเอง รอ HR ตรวจสอบ' : `รหัส ${p.idHint} · ${p.dept}`;
+  show('searchBox', false); show('manualBox', false); show('person', true); show('already', p.joined); show('part2', !p.joined);
   $('change').focus();
 }
 
@@ -317,7 +350,7 @@ $('send').onclick = async () => {
   showError('');
   $('form').inert = true; $('send').disabled = true; $('send').textContent = 'กำลังบันทึก…';
   try {
-    await api({ action: 'submit', key: person.key, join, consent: join && $('consent').checked, photo: join ? photo : null });
+    await api({ action: 'submit', key: person.key, manualName: person.manual ? person.name : undefined, join, consent: join && $('consent').checked, photo: join ? photo : null });
     $('doneTitle').textContent = join ? 'ลงชื่อเข้าร่วมแล้ว' : 'บันทึกว่าไม่เข้าร่วมแล้ว';
     $('doneText').textContent = join ? `${person.name} จะได้รับ 1,000 บาท เมื่อทำครบตามเกณฑ์ทุกข้อ`
                                      : `${person.name} หากเปลี่ยนใจ กลับมาลงชื่อเข้าร่วมได้ก่อนปิดรับ`;
@@ -336,7 +369,7 @@ function reset() {
   $('consent').checked = false; $('q').value = ''; searchNo++;
   $('hint').textContent = 'พิมพ์ชื่ออย่างน้อย 2 ตัวอักษร หรือรหัสอย่างน้อย 4 หลัก';
   document.querySelectorAll('[data-join]').forEach(x => x.setAttribute('aria-pressed', 'false'));
-  ['person', 'already', 'part2', 'part3'].forEach(id => show(id, false));
+  ['person', 'already', 'part2', 'part3', 'manualBox', 'toManual'].forEach(id => show(id, false));
   show('searchBox', true); showError(''); clearPhoto();
 }
 
