@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ลงชื่อ New Year Promotion 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #12372a; --muted: #51685e; --paper: #f3f7f0; --card: #ffffff;
+    --line: #cfdccf; --orange: #f0701a; --orange-deep: #b84a06; --green: #1c7a4d; --error: #b3261e;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 Anuphan, "Noto Sans Thai", sans-serif; }
+  main { max-width: 480px; margin: 0 auto; padding: 0 16px 48px; }
+  .demo { background: #fff0c2; padding: 8px 16px; text-align: center; font-size: 15px; }
+
+  header { background: var(--ink); color: #fff; padding: 28px 16px 52px; }
+  header > div { max-width: 448px; margin: 0 auto; }
+  h1 { margin: 0; font-size: 30px; line-height: 1.25; font-weight: 700; }
+  header p { margin: 6px 0 0; color: #d5e5da; }
+  .days { display: flex; align-items: center; gap: 6px; margin-top: 20px; }
+  .days i { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--orange); color: #2b1200;
+            font-style: normal; font-weight: 700; display: grid; place-items: center; }
+  .days b { margin-left: auto; font-size: 25px; white-space: nowrap; }
+
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 16px; }
+  #form > section:first-child, #done { margin-top: -28px; }
+  h2 { margin: 0 0 12px; font-size: 20px; line-height: 1.35; }
+  label.field { display: block; margin-bottom: 6px; color: var(--muted); }
+  input[type=text] { width: 100%; font: inherit; font-size: 18px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 10px; color: inherit; background: #fff; }
+  :focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+  #list { list-style: none; margin: 8px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  #list li { padding: 11px 14px; cursor: pointer; border-top: 1px solid var(--line); }
+  #list li:first-child { border-top: 0; }
+  #list li[aria-selected=true], #list li:hover { background: #fdeedd; }
+  small { display: block; color: var(--muted); font-size: 15px; }
+  .hint { margin: 8px 0 0; color: var(--muted); font-size: 15px; }
+  .error { margin: 12px 0 0; color: var(--error); font-weight: 500; }
+  .person { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+  button { font: inherit; font-weight: 600; border-radius: 10px; padding: 13px 16px; border: 2px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
+  button.main { width: 100%; background: var(--orange); border-color: var(--orange); color: #2b1200; font-size: 18px; }
+  button.link { border: 0; background: none; padding: 8px; color: var(--orange-deep); text-decoration: underline; }
+  button:disabled { opacity: .5; cursor: not-allowed; }
+  .choice { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .choice button[aria-pressed=true] { background: var(--ink); color: #fff; }
+
+  .frame { aspect-ratio: 3/4; max-height: 56vh; margin: 0 auto 12px; border-radius: 12px; overflow: hidden; background: #dfe9df; }
+  .frame video, .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .frame video { transform: scaleX(-1); }
+  .consent { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 14px; font-size: 16px; }
+  .consent input { flex: none; width: 22px; height: 22px; margin-top: 2px; accent-color: var(--green); }
+  .stack { display: grid; gap: 10px; }
+  #send { margin-top: 16px; }
+  #done { text-align: center; padding: 32px 20px; }
+  #done h2 { font-size: 25px; }
+</style>
+</head>
+<body>
+<div class="demo" id="demo" hidden>โหมดทดลอง: ใช้รายชื่อสมมติ ข้อมูลจะไม่ถูกบันทึก</div>
+
+<header><div>
+  <h1>New Year Promotion 2027</h1>
+  <p>ทำงานครบ 5 วัน รับ 1,000 บาท</p>
+  <p id="period" hidden></p>
+  <div class="days" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><b>1,000 บาท</b></div>
+</div></header>
+
+<main>
+  <div id="form">
+    <section>
+      <h2>ค้นหาชื่อของคุณ</h2>
+      <div id="searchBox">
+        <label class="field" for="q">รหัสพนักงาน หรือชื่อ-นามสกุล</label>
+        <input type="text" id="q" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list">
+        <ul id="list" role="listbox" aria-label="รายชื่อที่พบ" hidden></ul>
+        <p class="hint" id="hint" role="status">พิมพ์ชื่ออย่างน้อย 2 ตัวอักษร หรือรหัสอย่างน้อย 4 หลัก</p>
+      </div>
+      <div class="person" id="person" hidden>
+        <div><strong id="pName"></strong><small id="pInfo"></small></div>
+        <button class="link" id="change" type="button">เปลี่ยน</button>
+      </div>
+      <p class="hint" id="already" hidden>คุณลงชื่อเข้าร่วมไว้แล้ว ไม่ต้องลงซ้ำ หากต้องการแก้ไขให้ติดต่อ HR</p>
+    </section>
+
+    <section id="part2" hidden>
+      <h2>คุณจะเข้าร่วมหรือไม่</h2>
+      <div class="choice">
+        <button type="button" data-join="1" aria-pressed="false">เข้าร่วม</button>
+        <button type="button" data-join="0" aria-pressed="false">ไม่เข้าร่วม</button>
+      </div>
+    </section>
+
+    <section id="part3" hidden>
+      <h2>ถ่ายเซลฟี่เพื่อยืนยัน</h2>
+      <label class="consent">
+        <input type="checkbox" id="consent">
+        <span>ยินยอมให้บริษัทเก็บภาพถ่ายนี้ เพื่อยืนยันการเข้าร่วมกิจกรรมนี้เท่านั้น</span>
+      </label>
+      <div class="frame" id="frame" hidden>
+        <video id="video" autoplay playsinline muted hidden></video>
+        <img id="photo" alt="ภาพเซลฟี่ของคุณ" hidden>
+      </div>
+      <div class="stack">
+        <button type="button" id="open" disabled>เปิดกล้อง</button>
+        <button type="button" id="snap" hidden>ถ่ายภาพ</button>
+        <button type="button" id="retake" hidden>ถ่ายใหม่</button>
+      </div>
+      <input type="file" id="file" accept="image/*" capture="user" hidden>
+      <p class="hint" id="camHint" role="status"></p>
+    </section>
+
+    <button class="main" id="send" type="button" hidden disabled></button>
+    <p class="error" id="error" role="alert" hidden></p>
+  </div>
+
+  <section id="done" tabindex="-1" hidden>
+    <h2 id="doneTitle"></h2>
+    <p id="doneText"></p>
+    <button type="button" id="again">ลงชื่อคนถัดไป</button>
+  </section>
+</main>
+
+<script>
+/* ---------- ตั้งค่า ---------- */
+const API_URL = '';      // วาง URL ของ Apps Script ที่ลงท้ายด้วย /exec (เว้นว่าง = โหมดทดลอง)
+const PERIOD_TEXT = '';  // เช่น 'ช่วงกิจกรรม: ...' (เว้นว่าง = ไม่แสดง)
+
+/* ---------- ตัวช่วย ---------- */
+const $ = id => document.getElementById(id);
+const show = (id, on) => { $(id).hidden = !on; };
+const state = { person: null, join: null, photo: null };
+let stream = null, camRequest = 0, results = [], active = -1, timer = 0, searchNo = 0;
+
+const DEMO = [
+  { key: 'a', name: 'นางสาวตัวอย่าง ใจดี', dept: 'Distribution Center', idHint: '90••01', id: '900001', joined: false },
+  { key: 'b', name: 'นายสมมติ ขยันงาน', dept: 'Inventory', idHint: '90••02', id: '900002', joined: false },
+  { key: 'c', name: 'นายทดสอบ มาครบ', dept: 'Inventory', idHint: '90••03', id: '900003', joined: true }
+];
+
+async function api(payload) {
+  if (!API_URL) {
+    await new Promise(r => setTimeout(r, 200));
+    if (payload.action !== 'search') return { ok: true };
+    return { ok: true, people: DEMO.filter(p => p.name.includes(payload.q) || p.id.startsWith(payload.q)) };
+  }
+  // ส่งเป็น text/plain เพราะ Apps Script ไม่รองรับ CORS preflight
+  const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(payload) });
+  const data = await res.json();
+  if (!data.ok) throw Object.assign(new Error(data.error), { fromServer: true });
+  return data;
+}
+
+function showError(message) { $('error').textContent = message || ''; show('error', !!message); }
+
+/* ---------- Part 1: ค้นหา ---------- */
+const canSearch = q => /^\d+$/.test(q) ? q.length >= 4 : q.length >= 2;
+
+$('q').addEventListener('input', () => {
+  clearTimeout(timer);
+  const q = $('q').value.trim(), no = ++searchNo;
+  renderList([]);
+  if (!canSearch(q)) { $('hint').textContent = 'พิมพ์ชื่ออย่างน้อย 2 ตัวอักษร หรือรหัสอย่างน้อย 4 หลัก'; return; }
+  $('hint').textContent = 'กำลังค้นหา…';
+  timer = setTimeout(async () => {
+    try {
+      const { people } = await api({ action: 'search', q });
+      if (no !== searchNo) return;   // มีการพิมพ์ใหม่แล้ว ทิ้งผลเก่า
+      renderList(people);
+      $('hint').textContent = people.length ? 'แตะชื่อของคุณ' : 'ไม่พบรายชื่อ ตรวจตัวสะกดหรือลองค้นด้วยรหัสพนักงาน';
+    } catch (e) {
+      if (no === searchNo) $('hint').textContent = e.fromServer ? e.message : 'ค้นหาไม่ได้ ตรวจอินเทอร์เน็ตแล้วพิมพ์ใหม่อีกครั้ง';
+    }
+  }, 350);
+});
+
+$('q').addEventListener('keydown', e => {
+  if (!results.length) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    active = (active + (e.key === 'ArrowDown' ? 1 : -1) + results.length) % results.length;
+    [...$('list').children].forEach((li, i) => li.setAttribute('aria-selected', i === active));
+    $('q').setAttribute('aria-activedescendant', 'opt' + active);
+  } else if (e.key === 'Enter' && active >= 0) { e.preventDefault(); pick(results[active]); }
+  else if (e.key === 'Escape') renderList([]);
+});
+
+function renderList(people) {
+  results = people; active = -1;
+  $('q').removeAttribute('aria-activedescendant');
+  $('q').setAttribute('aria-expanded', people.length > 0);
+  $('list').replaceChildren(...people.map((p, i) => {
+    const li = document.createElement('li'), info = document.createElement('small');
+    li.id = 'opt' + i; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false');
+    info.textContent = `รหัส ${p.idHint} · ${p.dept}`;
+    li.append(p.name, info);
+    li.onclick = () => pick(p);
+    return li;
+  }));
+  show('list', people.length > 0);
+}
+
+function pick(p) {
+  state.person = p;
+  renderList([]);
+  $('pName').textContent = p.name;
+  $('pInfo').textContent = `รหัส ${p.idHint} · ${p.dept}`;
+  show('searchBox', false); show('person', true); show('already', p.joined); show('part2', !p.joined);
+  $('change').focus();
+}
+
+$('change').onclick = reset;
+
+/* ---------- Part 2: เข้าร่วม / ไม่เข้าร่วม ---------- */
+document.querySelectorAll('[data-join]').forEach(b => b.onclick = () => {
+  state.join = b.dataset.join === '1';
+  document.querySelectorAll('[data-join]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  show('part3', state.join);
+  if (!state.join) clearPhoto();
+  showError('');
+  update();
+});
+
+/* ---------- Part 3: เซลฟี่ ---------- */
+$('consent').onchange = () => { if (!$('consent').checked) clearPhoto(); update(); };
+$('open').onclick = $('retake').onclick = openCamera;
+
+async function openCamera() {
+  clearPhoto();
+  const no = ++camRequest;
+  $('open').disabled = true;
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 } }, audio: false });
+    if (no !== camRequest) { s.getTracks().forEach(t => t.stop()); return; }
+    stream = s;
+    $('video').srcObject = s;
+    show('frame', true); show('video', true); show('snap', true); show('open', false);
+    $('camHint').textContent = 'ให้เห็นใบหน้าชัดเจน แล้วกดถ่ายภาพ';
+  } catch (e) {
+    if (no !== camRequest) return;
+    // เบราว์เซอร์ในแอป (เช่น LINE) มักเปิดกล้องตรงไม่ได้ จึงใช้กล้องของเครื่องแทน
+    $('open').onclick = $('retake').onclick = () => $('file').click();
+    $('open').textContent = 'ถ่ายด้วยกล้องของเครื่อง';
+    $('camHint').textContent = 'เปิดกล้องในหน้านี้ไม่ได้ กดปุ่มด้านบนเพื่อใช้กล้องของเครื่อง';
+    update();
+  }
+}
+
+$('snap').onclick = () => {
+  if ($('video').videoWidth) setPhoto($('video'), $('video').videoWidth, $('video').videoHeight);
+};
+
+$('file').onchange = () => {
+  const f = $('file').files[0];
+  if (!f) return;
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => { setPhoto(img, img.naturalWidth, img.naturalHeight); URL.revokeObjectURL(url); };
+  img.onerror = () => { $('camHint').textContent = 'เปิดรูปนี้ไม่ได้ กรุณาถ่ายใหม่'; URL.revokeObjectURL(url); };
+  img.src = url;
+  $('file').value = '';
+};
+
+function setPhoto(source, w, h) {
+  const k = Math.min(1, 960 / Math.max(w, h)), c = document.createElement('canvas');   // ย่อให้ส่งเร็ว
+  c.width = Math.round(w * k); c.height = Math.round(h * k);
+  c.getContext('2d').drawImage(source, 0, 0, c.width, c.height);
+  stopCamera();
+  state.photo = c.toDataURL('image/jpeg', 0.82);
+  $('photo').src = state.photo;
+  show('frame', true); show('photo', true); show('retake', true); show('open', false);
+  $('camHint').textContent = '';
+  update();
+}
+
+function stopCamera() {
+  camRequest++;
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = null; $('video').srcObject = null;
+  show('video', false); show('snap', false);
+}
+
+function clearPhoto() {
+  stopCamera();
+  state.photo = null; $('photo').removeAttribute('src');
+  show('photo', false); show('retake', false); show('frame', false); show('open', true);
+  $('camHint').textContent = '';
+  update();
+}
+
+/* ---------- ส่งข้อมูล ---------- */
+function update() {
+  $('open').disabled = !$('consent').checked;
+  show('send', state.join !== null);
+  $('send').textContent = state.join ? 'ยืนยันเข้าร่วม' : 'ยืนยันไม่เข้าร่วม';
+  $('send').disabled = !!state.join && !(state.photo && $('consent').checked);
+}
+
+$('send').onclick = async () => {
+  const { person, join, photo } = state;
+  showError('');
+  $('form').inert = true; $('send').disabled = true; $('send').textContent = 'กำลังบันทึก…';
+  try {
+    await api({ action: 'submit', key: person.key, join, consent: join && $('consent').checked, photo: join ? photo : null });
+    $('doneTitle').textContent = join ? 'ลงชื่อเข้าร่วมแล้ว' : 'บันทึกว่าไม่เข้าร่วมแล้ว';
+    $('doneText').textContent = join ? `${person.name} เมื่อทำงานครบ 5 วัน จะได้รับ 1,000 บาท`
+                                     : `${person.name} หากเปลี่ยนใจ กลับมาลงชื่อเข้าร่วมได้ก่อนปิดรับ`;
+    reset();
+    show('form', false); show('done', true); $('done').focus();
+  } catch (e) {
+    showError(e.fromServer ? e.message : 'บันทึกไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดยืนยันอีกครั้ง');
+    update();
+  } finally { $('form').inert = false; }
+};
+
+$('again').onclick = () => { show('done', false); show('form', true); $('q').focus(); };
+
+function reset() {
+  state.person = null; state.join = null;
+  $('consent').checked = false; $('q').value = ''; searchNo++;
+  $('hint').textContent = 'พิมพ์ชื่ออย่างน้อย 2 ตัวอักษร หรือรหัสอย่างน้อย 4 หลัก';
+  document.querySelectorAll('[data-join]').forEach(x => x.setAttribute('aria-pressed', 'false'));
+  ['person', 'already', 'part2', 'part3'].forEach(id => show(id, false));
+  show('searchBox', true); showError(''); clearPhoto();
+}
+
+show('demo', !API_URL);
+if (PERIOD_TEXT) { $('period').textContent = PERIOD_TEXT; show('period', true); }
+</script>
+</body>
+</html>
