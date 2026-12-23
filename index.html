@@ -29,7 +29,9 @@
   .days b { margin-left: auto; font-size: 25px; white-space: nowrap; }
 
   section { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 16px; }
-  #form > section:first-child, #done { margin-top: -28px; }
+  #rules { margin-top: -28px; }
+  #rules ol { margin: 0; padding-left: 24px; }
+  #rules li + li { margin-top: 8px; }
   h2 { margin: 0 0 12px; font-size: 20px; line-height: 1.35; }
   label.field { display: block; margin-bottom: 6px; color: var(--muted); }
   input[type=text] { width: 100%; font: inherit; font-size: 18px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 10px; color: inherit; background: #fff; }
@@ -67,12 +69,21 @@
 
 <header><div>
   <h1>New Year Promotion 2027</h1>
-  <p>ทำงานครบ 5 วัน รับ 1,000 บาท</p>
+  <p>ทำงานครบ 5 วันตามเกณฑ์ รับ 1,000 บาท</p>
   <p id="period" hidden></p>
   <div class="days" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><b>1,000 บาท</b></div>
 </div></header>
 
 <main>
+  <section id="rules">
+    <h2>เกณฑ์การรับเงิน 1,000 บาท</h2>
+    <ol>
+      <li>ลงชื่อเข้าร่วม และมาทำงานครบ 5 วัน ตั้งแต่ 30 ธันวาคม 2026 ถึง 3 มกราคม 2027</li>
+      <li>ไม่เข้างานสาย</li>
+      <li>เมื่อทำงานครบตามเกณฑ์แล้ว ต้องไม่ขาดงานและไม่ลากิจในช่วง 4 ถึง 7 มกราคม 2027 โดยหยุดได้ตามวันหยุดประจำสัปดาห์ที่หัวหน้างานจัดไว้</li>
+    </ol>
+  </section>
+
   <div id="form">
     <section>
       <h2>ค้นหาชื่อของคุณ</h2>
@@ -130,7 +141,7 @@
 <script>
 /* ---------- ตั้งค่า ---------- */
 const API_URL = '';      // วาง URL ของ Apps Script ที่ลงท้ายด้วย /exec (เว้นว่าง = โหมดทดลอง)
-const PERIOD_TEXT = '';  // เช่น 'ช่วงกิจกรรม: ...' (เว้นว่าง = ไม่แสดง)
+const PERIOD_TEXT = '30 ธันวาคม 2026 ถึง 3 มกราคม 2027';  // เช่น 'ช่วงกิจกรรม: ...' (เว้นว่าง = ไม่แสดง)
 
 /* ---------- ตัวช่วย ---------- */
 const $ = id => document.getElementById(id);
@@ -308,7 +319,7 @@ $('send').onclick = async () => {
   try {
     await api({ action: 'submit', key: person.key, join, consent: join && $('consent').checked, photo: join ? photo : null });
     $('doneTitle').textContent = join ? 'ลงชื่อเข้าร่วมแล้ว' : 'บันทึกว่าไม่เข้าร่วมแล้ว';
-    $('doneText').textContent = join ? `${person.name} เมื่อทำงานครบ 5 วัน จะได้รับ 1,000 บาท`
+    $('doneText').textContent = join ? `${person.name} จะได้รับ 1,000 บาท เมื่อทำครบตามเกณฑ์ทุกข้อ`
                                      : `${person.name} หากเปลี่ยนใจ กลับมาลงชื่อเข้าร่วมได้ก่อนปิดรับ`;
     reset();
     show('form', false); show('done', true); $('done').focus();
